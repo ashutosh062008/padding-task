@@ -1,0 +1,283 @@
+<html>
+<head>
+<title>CSS Spacing and Flexbox Practice</title>
+
+<style>
+
+/* keeping things simple */
+*{
+  box-sizing: border-box;
+}
+
+/* page style */
+body{
+  margin: 0;
+  padding: 20px;
+  font-family: Arial;
+  background: #f6efff;
+  color: #2a173f;
+}
+
+/* each task box */
+section{
+  background: white;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-left: 4px solid purple;
+  border-radius: 6px;
+}
+
+/* headings */
+h1{
+  color: purple;
+}
+
+h2{
+  color: #6a0dad;
+  font-size: 18px;
+}
+
+/* common box */
+.box{
+  background: #d8b4fe;
+  border: 2px solid purple;
+  margin-top: 10px;
+}
+
+/* note text */
+.note{
+  background: #eee5ff;
+  padding: 8px;
+  margin-top: 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+/* flex container */
+.flex{
+  display: flex;
+  background: #eee5ff;
+  padding: 10px;
+}
+
+/* boxes inside flex */
+.flex .box{
+  background: #a78bfa;
+  color: white;
+}
+
+/* margin collapse demo */
+.box1{
+  margin-bottom: 50px;
+}
+
+.box2{
+  margin-top: 30px;
+}
+
+/* inline example */
+.inline{
+  background: #d8b4fe;
+  padding: 10px;
+  margin: 20px;
+}
+
+/* auto margin */
+.right{
+  margin-left: auto;
+}
+
+/* card */
+.card{
+  width: 280px;
+  background: #eee5ff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-content{
+  padding: 12px;
+}
+
+.card button{
+  padding: 8px 14px;
+  background: purple;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+/* overflow example */
+.wrapper{
+  width: 300px;
+  display: flex;
+  background: #eee5ff;
+}
+
+.wrapper .item{
+  width: 150px;
+  padding: 40px;
+  background: #7c3aed;
+  color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>CSS Box Model and Flexbox Practice</h1>
+
+<section>
+<h2>Task 1: Content vs Padding</h2>
+<div class="box" style="padding:20px;">Padding 20px</div>
+<div class="box" style="padding:40px;">Padding 40px</div>
+<div class="box" style="padding:80px;">Padding 80px</div>
+<div class="note">Padding stays inside the box.</div>
+</section>
+
+<section>
+<h2>Task 2: Content vs Margin</h2>
+<div class="box" style="margin:40px;">Margin 40px</div>
+<div class="note">Margin creates space outside.</div>
+</section>
+
+<section>
+<h2>Task 3: Background and Spacing</h2>
+<div class="box" style="padding:30px; background:#a78bfa;">Padding visible</div>
+<div class="box" style="margin:30px; background:#a78bfa;">Margin invisible</div>
+<div class="note">Background does not apply to margin.</div>
+</section>
+
+<section>
+<h2>Task 4: Side Values</h2>
+<div class="box" style="padding:10px 50px 30px 70px;">Top Right Bottom Left</div>
+<div class="box" style="margin:60px 20px;">Vertical Horizontal</div>
+</section>
+
+<section>
+<h2>Task 5: Invalid Values</h2>
+<div class="box" style="margin:-20px;">Negative margin</div>
+<div class="note">Padding cannot be negative.</div>
+</section>
+
+<section>
+<h2>Task 6: Margin Collapse</h2>
+<div class="box box1">Box 1</div>
+<div class="box box2">Box 2</div>
+<div class="note">Only bigger margin is applied.</div>
+</section>
+
+<section>
+<h2>Task 7: Inline vs Block</h2>
+<div class="box">Block element</div>
+<span class="inline">Inline element</span>
+<div class="note">Inline ignores vertical margin.</div>
+</section>
+
+<section>
+<h2>Task 8: Flexbox</h2>
+<div class="flex">
+  <div class="box">One</div>
+  <div class="box">Two</div>
+  <div class="box">Three</div>
+</div>
+</section>
+
+<section>
+<h2>Task 9: Padding in Flex</h2>
+<div class="flex">
+  <div class="box" style="padding:20px;">Item</div>
+  <div class="box" style="padding:40px;">Item</div>
+</div>
+</section>
+
+<section>
+<h2>Task 10: Gap</h2>
+<div class="flex" style="gap:20px;">
+  <div class="box">Gap</div>
+  <div class="box">Gap</div>
+</div>
+</section>
+
+<section>
+<h2>Task 11: Axis</h2>
+<div class="flex" style="flex-direction:column;">
+  <div class="box">Column</div>
+  <div class="box">Layout</div>
+</div>
+</section>
+
+<section>
+<h2>Task 12: justify-content</h2>
+<div class="flex" style="justify-content:space-between;">
+  <div class="box">Left</div>
+  <div class="box">Right</div>
+</div>
+</section>
+
+<section>
+<h2>Task 13: align-items</h2>
+<div class="flex" style="align-items:center; height:120px;">
+  <div class="box" style="padding:10px;">Small</div>
+  <div class="box" style="padding:30px;">Large</div>
+</div>
+</section>
+
+<section>
+<h2>Task 14: Auto Margin</h2>
+<div class="flex">
+  <div class="box">Logo</div>
+  <div class="box right">Menu</div>
+</div>
+</section>
+
+<section>
+<h2>Task 15: Button</h2>
+<button style="padding:14px 22px; margin:20px;">Click Me</button>
+</section>
+
+<section>
+<h2>Task 16: Card</h2>
+<div class="card">
+  <img src="https://via.placeholder.com/280x140">
+  <div class="card-content">
+    <h3>Card Title</h3>
+    <p>Simple card text.</p>
+    <button>Action</button>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Task 17: Size Illusion</h2>
+<div class="box" style="width:150px;height:150px;padding:40px;">Padding</div>
+<div class="box" style="width:150px;height:150px;margin:40px;">Margin</div>
+</section>
+
+<section>
+<h2>Task 18: Overflow</h2>
+<div class="wrapper">
+  <div class="item">Item</div>
+  <div class="item">Item</div>
+</div>
+</section>
+
+<section>
+<h2>Task 19: Centering</h2>
+<div class="flex" style="align-items:center; height:120px;">
+  <div class="box">Centered</div>
+</div>
+</section>
+
+<section>
+<h2>Task 20: Simple Rules</h2>
+<div class="note">
+Padding = inside space<br>
+Margin / gap = outside space<br>
+Flexbox = alignment
+</div>
+</section>
+
+</body>
+</html>
